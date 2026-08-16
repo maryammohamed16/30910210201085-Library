@@ -1,0 +1,143 @@
+# 1. checkouts per Member 
+SELECT m.member_id, m.first_name, m.last_name, COUNT(c.checkout_id) AS total_checkouts
+FROM members m 
+LEFT JOIN checkouts c ON m.member_id = c.member_id
+GROUP BY m.member_id, m.first_name, m.last_name;
+member_id	first_name	last_name	total_checkouts
+1001	Salma	Ibrahim	1
+1002	Fares	Saleh	2
+1003	Bassel	Hegazy	9
+1004	Fares	Wahba	0
+1005	Youssef	Halim	3
+1006	Layla	Mansour	1
+1007	Sherif	Fouad	3
+1008	Ziad	Saleh	19
+1009	Hassan	Saleh	1
+1010	Nour	Nabil	18
+1011	Menna	Halim	2
+1012	Ali	    Hegazy	0
+1013	Ziad	Fouad	2
+1014	Habiba	Nabil	1
+1015	Hamza	Sabry	3
+1016	Dina	Rashad	7
+1017	Adam	Badr	2
+1018	Ahmed	Shafik	17
+1019	Mostafa	Wahba	3
+1020	Rana	Fouad	7
+1021	Fares	Fouad	0
+1022	Youssef	Fouad	6
+1023	Hassan	Rashad	1
+1024	Youssef	Hegazy	17
+1025	Hana	Nabil	0
+1026	Nada	Saleh	3
+1027	Mostafa	Fouad	18
+1028	Hassan	Adel	3
+1029	Rana	Kamel	0
+1030	Reem	Osman	16
+1031	Ali	    Fahmy	1
+1032	Nada	Zaki	6
+1033	Marwan	Wahba	0
+1034	Aya	    Wahba	25
+1035	Karim	Fahmy	1
+1036	Lina	Zaki	1
+1037	Retaj	Kamel	2
+1038	Mai	    Mansour	0
+1039	Nada	Riad	2
+1040	Dina	Adel	2
+1041	Nada	Rashad	2
+1042	Fares	Fahmy	0
+1043	Rana	Halim	0
+1044	Sherif	Saleh	21
+1045	Sherif	Fahmy	0
+1046	Amir	Fouad	1
+1047	Sara	Rashad	16
+1048	Youssef	Kamel	0
+1049	Ahmed	Gamal	1
+1050	Fares	Adel	11
+1051	Karim	Rashad	0
+1052	Retaj	Adel	1
+1053	Adam	Shafik	5
+1054	Retaj	Fahmy	6
+1055	Mostafa	Kamel	2
+1056	Farida	Osman	0
+1057	Ahmed	Fahmy	10
+1058	Lina	Mansour	3
+1059	Lina	Halim	7
+1060	Layla	Wahba	2
+1061	Ziad	Fahmy	8
+1062	Tarek	Adel	7
+1063	Layla	Fouad	0
+1064	Fares	Sabry	0
+1065	Adam	Fahmy	17
+1066	Amir	Wahba	0
+1067	Aya	    Ibrahim	3
+1068	Layla	Hegazy	6
+1069	Bassel	Adel	0
+1070	Ahmed	Zaki	3
+1071	Jana	Hegazy	2
+1072	Seif	Zaki	14
+1073	Yassin	Kamel	2
+1074	Mostafa	Saleh	2
+1075	Malak	Fahmy	9
+1076	Dina	Wahba	7
+1077	Lina	Rashad	6
+1078	Habiba	Osman	0
+1079	Rana	Osman	10
+1080	Bassel	Wahba	2
+
+# 2. Author Search Pattern
+SELECT book_id, title, author FROM books WHERE author LIKE '%Sara%';
+book_id    title	                author
+529	       Riddles of the Red Sea	Sara Tantawy
+530	       The Sandstone Key	    Sara Tantawy
+
+# 3. Top 5 books
+SELECT b.book_id, b.title, COUNT(c.checkout_id) AS checkout_count
+FROM checkouts c JOIN books b ON c.book_id = b.book_id
+GROUP BY b.book_id, b.title ORDER BY checkout_count DESC LIMIT 5;
+book_id	   title	              checkout_count
+501	       The Silver Kite	      57
+507	       Fossils and Fireflies  55
+513	       Circuits for Beginners 46
+519	       Kites Over Cairo	      38
+525	       Storms and Sailboats	  25
+
+# 4. Top 10 Active members
+SELECT m.member_id, m.first_name, m.last_name, COUNT(c.checkout_id) AS checkout_count
+FROM members m JOIN checkouts c ON m.member_id = c.member_id
+GROUP BY m.member_id, m.first_name, m.last_name ORDER BY checkout_count DESC LIMIT 10;
+member_id	first_name	last_name	checkout_count
+1034	    Aya	        Wahba	    25
+1044	    Sherif	    Saleh	    21
+1008	    Ziad	    Saleh	    19
+1010	    Nour	    Nabil	    18
+1027	    Mostafa	    Fouad	    18
+1018	    Ahmed	    Shafik	    17
+1024	    Youssef	    Hegazy	    17
+1065	    Adam	    Fahmy	    17
+1030	    Reem	    Osman	    16
+1047	    Sara	    Rashad   	16
+
+# 5. Neighborhood 2nd Set of 10
+SELECT c.*, m.neighborhood FROM checkouts c 
+JOIN members m ON c.member_id = m.member_id
+WHERE m.neighborhood = 'Maadi'
+ORDER BY c.checkout_date DESC LIMIT 10 OFFSET 10;
+checkout_id	member_id	book_id	checkout_date	return_date	neighborhood
+9103	    1003	    513	    2025-09-04	    2025-09-25	Maadi
+9081	    1017	    502	    2025-08-25	    2025-09-17	Maadi
+9001	    1008	    501	    2025-08-23	    2025-08-28	Maadi
+9050	    1003	    521	    2025-08-21	    NULL	    Maadi
+9085	    1018	    525	    2025-08-19	    2025-09-18	Maadi
+9055	    1015	    525	    2025-08-08	    2025-08-27	Maadi
+9023	    1018	    503	    2025-08-04	    2025-08-27	Maadi
+9004	    1013	    519	    2025-07-27	    2025-08-16	Maadi
+9051	    1003	    513	    2025-07-22	    2025-08-18	Maadi
+9010	    1009	    513	    2025-07-22	    2025-08-16	Maadi
+
+# Web Page vs. API Reflection
+ API is like an official door that gives you clean, ready to use data. Web scraping is like walking into 
+ the kitchen yourself you have to dig through HTML code to find and clean what you need. While API and
+ databases provide stable, tidy data, scraping pages like summer_checkouts.html requires extra work
+ because web layouts can change anytime. In the project I scraped the raw HTML event data, cleaned
+ missing fields, and merged it directly into library database.
